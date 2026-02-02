@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3  
 """
 Dockerfile Generator using Ollama LLM
 
@@ -19,24 +19,15 @@ Requirements:
 
 import ollama
 
+PROMPT = """
+Generate a Dockerfile for a {language} application.
+Include Base Image, Ports, Environment Variables, dependencies , setting the working directory 
+adding source code and running the application.
+"""
 
 def generate_dockerfile(language: str) -> str:
-    """
-    Generate a Dockerfile for the specified programming language.
-    
-    Args:
-        language: The programming language/framework (e.g., 'python', 'node', 'go')
-    
-    Returns:
-        A string containing the generated Dockerfile content
-    """
-    response = ollama.chat(
-        model="llama3.2",
-        messages=[{
-            "role": "user", 
-            "content": f"Generate a Dockerfile for a {language} application."
-        }]
-    )
+    prompt = PROMPT.format(language=language)
+    response = ollama.chat(model="llama3.2", messages=[{"role": "user", "content": prompt}])
     return response["message"]["content"]
 
 
